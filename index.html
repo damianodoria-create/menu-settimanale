@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menu settimanale</title>
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<meta name="theme-color" content="#0f7a64">
+<meta name="claude:search" content="Compositore settimanale dei pasti che segue un piano alimentare. Si scelgono le alternative di ogni pasto, anche a metà e metà, si cercano ricette online e si vedono stime nutrizionali. Funziona su telefono e computer.">
+<style>
+/* layout: barra giorni fissa, pasti in colonna, riepilogo a lato su PC e in alto su telefono */
+:root{--bg:#f3f7f6;--card:#fff;--ink:#14302b;--mut:#587069;--line:#d5e3df;--acc:#0f7a64;--acc-soft:#e0f1ec;--warn:#8a5a00;--warn-bg:#fff3d6;--disp:'Bricolage Grotesque',system-ui,sans-serif;--body:'Source Sans 3',system-ui,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1917;--card:#152421;--ink:#e3efec;--mut:#9ab3ac;--line:#294039;--acc:#4fc3a7;--acc-soft:#1b3a33;--warn:#f3cd78;--warn-bg:#382d12;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1917;--card:#152421;--ink:#e3efec;--mut:#9ab3ac;--line:#294039;--acc:#4fc3a7;--acc-soft:#1b3a33;--warn:#f3cd78;--warn-bg:#382d12;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 var(--body)}
+.wrap{max-width:1120px;margin:0 auto;padding:16px}
+h1,h2,h3{font-family:var(--disp);text-wrap:balance;margin:0}
+h1{font-size:1.6rem}h2{font-size:1.2rem}h3{font-size:1rem}
+.mut{color:var(--mut)}.small{font-size:.88rem}
+button,select,input{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 10px;max-width:100%}
+button{cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button.on{background:var(--acc);border-color:var(--acc);color:var(--card);font-weight:600}
+a{color:var(--acc)}
+nav{position:sticky;top:0;background:var(--bg);z-index:2;padding:8px 0;border-bottom:1px solid var(--line)}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.days button{padding:6px 0}
+.tabs{margin-top:8px}
+.grid{display:grid;gap:16px;margin-top:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.grid{grid-template-columns:minmax(0,1fr) 300px}.side{order:2;position:sticky;top:110px;align-self:start}}
+@media(max-width:859px){.side{order:-1}nav{position:static}}
+.stack{display:flex;flex-direction:column;gap:14px;min-width:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.time{color:var(--acc);font-weight:700;font-variant-numeric:tabular-nums;margin-right:8px}
+.item{border-top:1px solid var(--line);padding:10px 0}
+.item:first-of-type{margin-top:10px}
+.cat{font-size:.82rem;font-weight:700;color:var(--mut)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.chips button{font-size:.92rem;border-radius:99px}
+.qty{font-weight:600}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.88rem}
+.note{background:var(--warn-bg);color:var(--warn);border-radius:8px;padding:8px 10px;font-size:.9rem;margin-top:8px}
+.rec{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:10px;background:var(--acc-soft)}
+.rec p{margin:6px 0;white-space:pre-line}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+td.wrapc{white-space:normal;text-align:left}
+.big{font:700 1.7rem var(--disp);font-variant-numeric:tabular-nums}
+.macro{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
+.macro b{display:block;font-size:1.1rem}
+ul{margin:8px 0;padding-left:20px}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="wrap">
+<header class="row" style="justify-content:space-between"><h1>Menu settimanale</h1><span class="small mut" id="sync">Scelte salvate su questo dispositivo</span></header>
+<nav>
+<div class="row days" id="days"></div>
+<div class="row tabs" id="tabs"></div>
+</nav>
+<main id="main"></main>
+</div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
